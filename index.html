@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gerador de DUT</title>
+<meta name="claude:search" content="Gerador de DUT, a declaração do último dia trabalhado usada em afastamentos pelo INSS. A pessoa escolhe a situação, preenche as datas, confere os avisos e copia o texto padronizado. Formulário à esquerda e texto pronto à direita, em tons claros de verde, azul, amarelo e lilás.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTIiIGZpbGw9IiM3ZmQ2YTgiLz48cGF0aCBkPSJNMTQgOGgyM2wxMiAxMnYzNkgxNHoiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMzcgOGwxMiAxMkgzN3oiIGZpbGw9IiNmZmM5M2MiLz48cGF0aCBkPSJNMjcgMjRoOXY4aDh2OWgtOHY4aC05di04aC04di05aDh6IiBmaWxsPSIjMTI5MzVhIi8+PC9zdmc+">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#17302a;--mut:#46594f;--pane:#eaf4ff;--line:#a9bfc9;--slate:#0b7a48;--on:#fff;--red:#b3150c;--field:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:700;line-height:1.15;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{width:100%;min-height:44px;padding:8px 11px;background:var(--field);border:1px solid var(--line);border-radius:4px}
+button{min-height:44px;padding:8px 16px;border:1px solid var(--slate);background:#fff;color:var(--slate);border-radius:4px;font-weight:600;cursor:pointer}
+button.main{background:var(--slate);color:var(--on)}
+:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:#d5f5e3;color:#0d4a2e;position:relative;padding-bottom:28px!important;padding:18px max(16px,calc(50vw - 604px));display:flex;align-items:center;gap:16px}.ico{width:64px;height:64px;flex:none;}header::after{content:"";position:absolute;inset:auto 0 0;height:8px;background:linear-gradient(90deg,#2fb878 25%,#ffc93c 25% 50%,#4aa8f0 50% 75%,#ff8a73 75%)}
+h1{font-size:clamp(28px,4vw,36px)}header p{margin:4px 0 0;color:#27584a}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.form{padding:24px 28px 48px max(16px,calc(50vw - 604px))}
+.out{background:#f1ecfd;padding:24px max(16px,calc(50vw - 604px)) 48px 28px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}.form,.out{padding:22px 16px 32px}}
+h2{font-size:19px;margin:30px 0 14px;padding-bottom:8px;border-bottom:0}.cx{padding:18px;border-radius:10px;margin-bottom:16px}.cx>h2,.fixo>h2{margin-top:0;padding:0}.verde{background:#e0f7ea}.azul{background:#e1f0ff}.amarelo{background:#fff3cc}@media(min-width:821px){.fixo{position:sticky;top:20px}}section>h2:first-child{margin-top:0}
+label{display:block;font-size:14px;font-weight:500}label input,label select{margin-top:4px;font-size:16px;font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}.full{grid-column:1/-1}
+.hint{font-size:14px;color:var(--mut);margin:8px 0 0}
+@media(max-width:420px){.grid{grid-template-columns:minmax(0,1fr)}}
+.at{display:grid;grid-template-columns:minmax(0,1fr) 84px 44px;gap:8px;align-items:end;margin-bottom:8px}.at button{padding:0}.fimat{grid-column:1/-1;margin:0 0 6px;font-weight:500;color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+</style>
+<header><svg class="ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#7fd6a8"/><path d="M14 8h23l12 12v36H14z" fill="#fff"/><path d="M37 8l12 12H37z" fill="#ffc93c"/><path d="M27 24h9v8h8v9h-8v8h-9v-8h-8v-9h8z" fill="#12935a"/></svg><div><h1>Gerador de DUT</h1><p>SESMT. Textos padronizados para afastamentos e INSS.</p></div></header>
+<main><section class="form">
+<div class="cx verde"><h2>Situação do afastamento</h2>
+<label for="tipo">Tipo<select id="tipo"></select></label><p class="hint" id="quando"></p></div>
+<div class="cx azul"><h2>Dados do texto</h2><div class="grid">
+<label class="full">Tratamento no texto<select id="gen"><option value="n">Neutro: o(a) empregado(a)</option><option value="m">Masculino: o empregado</option><option value="f">Feminino: a empregada</option></select></label></div>
+<label id="motbox" style="margin-top:12px">Motivo do afastamento<select id="motivo"><option value="doença">Doença</option><option value="acidente de trabalho">Acidente de trabalho</option></select></label>
+<div class="grid" id="campos" style="margin-top:12px"></div>
+</div>
+<div id="atbox" class="cx amarelo"><h2>Atestados médicos</h2><p class="hint" style="margin-bottom:8px">Do mais antigo ao mais recente. O dia do início já conta como 1º dia.</p><div id="ats"></div><button id="addat" type="button">+ Adicionar atestado</button><p class="hint" id="soma"></p></div>
+<div class="row"><button id="exemplo" type="button">Preencher com exemplo</button><button id="limpar" type="button">Limpar</button></div>
+<p class="hint">As datas não ficam salvas. Este navegador guarda só os textos padrão que você alterar.</p>
+</section>
+<style>
+#folha{background:#fff;color:#121212;padding:clamp(22px,4vw,46px);font:16px/1.6 Arial,Helvetica,sans-serif;border:1px solid #cfc3ee;border-radius:4px;overflow-wrap:break-word}
+#folha p{white-space:pre-line;margin:0 0 14px;text-align:justify}
+#folha mark{background:#ffe1de;color:#9c0a06;padding:0 3px}
+#avisos{margin:0 0 14px;padding:0;list-style:none;font-size:15px}#avisos li{padding:10px 14px;margin-bottom:6px;background:var(--bg);border:1px solid var(--line);border-radius:4px}#avisos .al{background:#ffe6e1;color:var(--red);border-color:#f0a497;font-weight:600}#avisos .ok{background:#c9f2db;border-color:#7fd6a8;color:#0d4a2e;font-weight:600}
+#msg{min-height:24px;margin:10px 0 0;font-size:15px}
+#modelo{min-height:320px;line-height:1.5;resize:vertical}
+details{margin-top:22px;border-top:1px solid var(--line);padding-top:8px}summary{cursor:pointer;font-weight:600;min-height:44px;padding:9px 0}
+#ajuda{overflow-wrap:anywhere}
+</style>
+<section class="out"><div class="fixo"><h2>Texto da DUT</h2><ul id="avisos" aria-live="polite"></ul>
+<div id="folha"></div>
+<div class="row"><button class="main" id="copiar" style="flex:1 1 100%;min-height:52px" type="button">Copiar texto</button></div>
+<p id="msg" role="status"></p>
+<details><summary>Alterar o texto padrão desta situação</summary>
+<p class="hint">Os códigos entre chaves são trocados pelos dados. Escreva "o(a)" e o tratamento se ajusta sozinho. Separe os parágrafos com uma linha em branco.</p><p class="hint" id="ajuda"></p>
+<textarea id="modelo" aria-label="Texto padrão" style="margin-top:10px"></textarea>
+<div class="row"><button class="main" id="salvar" type="button">Salvar texto padrão</button><button id="restaurar" type="button">Voltar ao original</button></div></details></div>
+</section></main>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const L={fi:'Início das férias',ff:'Fim das férias',udt:'Último dia trabalhado',ini:'Início do afastamento',dias:'Dias do atestado',aso:'ASO de retorno',ret:'Retorno ao trabalho',ii:'Início da internação',ia:'Alta da internação',nat:'Data do novo atestado',atini:'Início do atestado',ate:'Afastado até',afi:'Início do 1º afastamento',aff:'Fim do 1º afastamento',fim:'Fim do benefício e do atestado'};
+const B='Declaramos, para os devidos fins, que o(a) empregado(a) ',INSS='Instituto Nacional do Seguro Social (INSS)';
+const ULT='Informamos que o(a) empregado(a) foi afastado(a) de suas atividades laborais a partir de {ini}.';
+const NAO='Esclarecemos, ainda, que, desde a mencionada data, não houve retorno ao exercício de suas funções, permanecendo o(a) empregado(a) em afastamento até a presente data.';
+const REQ='o(a) empregado(a) foi orientado(a) a requerer o benefício por incapacidade temporária junto ao '+INSS+'.';
+const FIM='Por fim, informamos que, a partir de {ini}, o(a) empregado(a) encontra-se afastado(a) por motivo de {motivo}, sendo o presente documento emitido para fins de requerimento de benefício por incapacidade temporária junto ao INSS.';
+const FIN='Por fim, informamos que o afastamento ocorre por motivo de {motivo}, sendo o presente documento emitido para fins de requerimento de benefício por incapacidade temporária junto ao '+INSS+'.';
+const T=[
+{id:'primeiro',g:'Primeiro pedido',n:'Primeiro afastamento',q:'Um único atestado e primeiro requerimento ao INSS.',c:['ini','dias'],t:[B+'apresentou atestado médico de {dias}, com afastamento a partir de {ini}, em razão de incapacidade laborativa. Diante disso, '+REQ,FIM],x:{udt:'2026-07-20',ini:'2026-07-21',dias:60}},
+{id:'varios',g:'Primeiro pedido',n:'Vários atestados médicos',q:'Atestados em sequência que, somados, levam ao INSS.',c:['ini'],at:1,t:['{atestados}','Diante da sucessão dos afastamentos e da persistência do quadro incapacitante, '+REQ,FIM],x:{fer:'sim',fi:'2026-02-10',ff:'2026-03-01',udt:'2026-06-12',ini:'2026-06-15',ats:[['2026-05-12',1],['2026-06-07',5],['2026-06-15',15]]}},
+{id:'internado',g:'Internação',n:'Está internado',q:'A internação continua na data da DUT.',c:['ii','ini'],t:[B+'apresentou atestado médico referente à sua internação, ocorrida em {ii}.',ULT,NAO,FIN],x:{fer:'sim',fi:'2025-02-12',ff:'2025-03-13',ii:'2025-07-31',udt:'2025-07-30',ini:'2025-07-31'}},
+{id:'esteve',g:'Internação',n:'Esteve internado e trouxe novo atestado',q:'Teve alta e enviou outro atestado para continuar afastado.',c:['ii','ia','nat','ini'],t:[B+'apresentou atestado médico referente à sua internação no período de {ii} a {ia}. Posteriormente, no dia {nat}, encaminhou novo atestado médico recomendando a continuidade do afastamento, em razão da manutenção de sua incapacidade laborativa. Diante disso, '+REQ,ULT,NAO,FIN.replace(INSS,'INSS')],x:{ii:'2025-06-24',ia:'2025-07-07',nat:'2025-07-08',udt:'2025-06-23',ini:'2025-06-24'}},
+{id:'alta',g:'Internação',n:'Teve alta com afastamento até uma data',q:'O atestado da alta já define até quando fica afastado.',c:['ii','ia','ate'],f:1,t:[B+'esteve internado(a) no período de {ii} a {ia}. Após a alta, apresentou atestado médico que determina a manutenção do afastamento de suas atividades laborais até o dia {ate}.',FIN],x:{ii:'2025-08-19',ia:'2025-08-23',ate:'2025-09-05'}},
+{id:'aposferias',g:'Férias',n:'Afastamento logo após as férias',q:'As férias terminaram e o afastamento começou no dia seguinte.',c:['fi','ff','ini'],f:1,t:[B+'usufruiu de férias no período de {fi} a {ff}.','Informamos que o(a) empregado(a) iniciou afastamento de suas atividades laborais a partir de {ini}, primeiro dia subsequente ao término das férias.','Esclarecemos, ainda, que não houve retorno ao exercício de suas funções desde então, permanecendo o(a) empregado(a) em afastamento até a presente data.',FIN],x:{fi:'2025-12-11',ff:'2026-01-09',udt:'2026-01-09',ini:'2026-01-10'}},
+{id:'dentro',g:'Férias',n:'Atestado dentro das férias',q:'O atestado começou durante as férias. O afastamento conta do dia seguinte ao fim delas.',c:['fi','ff','atini','dias','ini'],f:1,t:[B+'usufruiu de férias no período de {fi} a {ff}.','Informamos que o(a) empregado(a) encaminhou à empresa atestado médico de {dias}, com início em {atini}, data em que se encontrava em gozo de férias, motivo pelo qual o afastamento passou a ser contado após o término desse período.','Dessa forma, o afastamento passou a ser considerado a partir de {ini}, primeiro dia subsequente ao término das férias, em razão da incapacidade laborativa informada no atestado médico. Diante disso, '+REQ,FIM],x:{fi:'2026-06-05',ff:'2026-07-04',udt:'2026-06-04',atini:'2026-06-24',dias:60,ini:'2026-07-05'}},
+{id:'dentroint',g:'Férias',n:'Atestado dentro das férias, internado',q:'Igual ao anterior, no caso de internação. Segue o seu texto, que não cita a internação.',c:['fi','ff','atini','dias','ini'],f:1,t:[B+'usufruiu de férias no período de {fi} a {ff}.','Informamos que, em {atini}, o(a) empregado(a) apresentou atestado médico com afastamento de {dias}, com início na mesma data.','Contudo, considerando que o(a) empregado(a) encontrava-se em período regular de férias, o atestado médico não interrompe nem suspende as férias já iniciadas. Dessa forma, o afastamento passou a ser considerado a partir de {ini}, primeiro dia subsequente ao término das férias.','Em razão da incapacidade laborativa informada, '+REQ,FIM],x:{fi:'2026-05-13',ff:'2026-06-11',udt:'2026-06-11',atini:'2026-06-05',dias:60,ini:'2026-06-12'}},
+{id:'pericia',g:'Retorno e novo pedido',n:'Já retornou e tem perícia agendada',q:'Fez ASO de retorno, está trabalhando e o INSS ainda vai periciar.',c:['ini','aso','ret'],t:[B+'foi afastado(a) de suas atividades laborais a partir de {ini}, por motivo de {motivo}.','Informamos que o(a) empregado(a) realizou o ASO de Retorno ao Trabalho em {aso}, sendo considerado(a) apto(a) para o trabalho, com retorno efetivo às suas atividades em {ret}.','Esclarecemos, ainda, que, na presente data, o(a) empregado(a) encontra-se ativo(a) e exercendo normalmente suas atividades profissionais nesta empresa.','Por fim, informamos que o presente documento é emitido para fins de instrução da perícia médica agendada junto ao '+INSS+'.'],x:{fer:'sim',fi:'2023-04-03',ff:'2023-05-02',udt:'2023-06-03',ini:'2023-06-04',aso:'2024-03-13',ret:'2024-03-14'}},
+{id:'novamente',g:'Retorno e novo pedido',n:'Retornou e se afastou de novo',q:'Voltou ao trabalho e logo depois apresentou outro atestado.',c:['afi','aff','aso','ret','nat','dias'],t:[B+'esteve afastado(a) de suas atividades laborais no período de {afi} a {aff}, conforme atestados médicos apresentados.','Informamos que o(a) empregado(a) realizou o ASO de Retorno ao Trabalho no dia {aso}, sendo considerado(a) apto(a) e retornando às suas atividades no dia {ret}.','Contudo, no dia {nat}, o(a) empregado(a) encaminhou novo atestado médico, recomendando afastamento por mais {dias}, em razão da manutenção de sua incapacidade laborativa.','Esclarecemos, ainda, que, desde {nat}, o(a) empregado(a) encontra-se afastado(a) de suas funções, sem previsão de retorno até o presente momento.',FIN],x:{afi:'2024-12-11',aff:'2025-05-27',aso:'2025-05-27',ret:'2025-05-28',udt:'2025-05-28',nat:'2025-06-02',dias:60}},
+{id:'novo',g:'Retorno e novo pedido',n:'Novo pedido no INSS',q:'Continua afastado e precisa de novo requerimento.',c:['ini','atini','dias'],t:[B+'encontra-se afastado(a) de suas atividades laborais desde {ini}, em razão de incapacidade laborativa decorrente de {motivo}.','Adicionalmente, informamos que foi apresentado novo atestado médico com afastamento de {dias}, com início em {atini}, evidenciando a manutenção do quadro incapacitante.','Diante da continuidade da incapacidade laborativa, o(a) empregado(a) foi orientado(a) a realizar novo requerimento de benefício por incapacidade temporária junto ao '+INSS+'.','Por fim, informamos que, a partir de {atini}, o(a) empregado(a) permanece afastado(a) por motivo de {motivo}, sendo o presente documento emitido para fins de novo requerimento de benefício por incapacidade temporária junto ao INSS.'],x:{fer:'sim',fi:'2023-10-04',ff:'2023-11-02',udt:'2023-11-09',ini:'2023-11-10',atini:'2026-05-04',dias:180}},
+{id:'mensagem',g:'Mensagem ao empregado',n:'Benefício e atestado terminando',q:'Mensagem para enviar ao empregado. Não é uma DUT.',c:['fim'],f:1,m:1,t:['Verifiquei aqui que seu benefício foi concedido até o dia {fim}, que é a mesma data em que se encerra o seu atestado.','Caso até o dia {fim} o(a) senhor(a) ainda não esteja se sentindo bem para retornar ao trabalho, será necessário procurar seu médico para obter um novo atestado e dar entrada em um novo pedido de benefício, com início a partir de {fim+1}.','Mas, se estiver apto(a) para retornar, por favor, me avise para que eu possa agendar seu ASO de retorno ao trabalho para o dia {fim+1}. Após realizar esse exame, o(a) senhor(a) estará liberado(a) para retomar suas atividades normalmente.'],x:{fim:'2025-07-03'}}];
+const KEY='gerador-dut-v1';let mem={mod:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.mod)mem={mod:s.mod}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(mem));return true}catch(e){return false}};
+const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const add=(s,n)=>{const[a,b,c]=s.split('-').map(Number);return iso(new Date(a,b-1,c+n,12))};
+const num=s=>{const[a,b,c]=s.split('-').map(Number);return Date.UTC(a,b-1,c)/864e5},br=s=>s.split('-').reverse().join('/');
+const ok=s=>/^(19|20)\d\d-\d\d-\d\d$/.test(s||'');
+const extenso=n=>{const u='zero um dois três quatro cinco seis sete oito nove dez onze doze treze quatorze quinze dezesseis dezessete dezoito dezenove'.split(' '),d=',,vinte,trinta,quarenta,cinquenta,sessenta,setenta,oitenta,noventa'.split(','),c=',cento,duzentos,trezentos,quatrocentos,quinhentos,seiscentos,setecentos,oitocentos,novecentos'.split(',');
+ if(n==100)return'cem';const p=[];if(n>=100){p.push(c[n/100|0]);n%=100;if(!n)return p[0]}if(n>=20){p.push(d[n/10|0]);n%=10;if(n)p.push(u[n])}else p.push(u[n]);return p.join(' e ')};
+const dias=n=>pad(n)+' ('+extenso(n)+') '+(n==1?'dia':'dias'),nd=v=>/^\d{1,3}$/.test(v)&&+v>0?+v:0;
+let V={},A=[['','']],auto={};
+const cur=()=>T.find(t=>t.id==$('tipo').value),modelo=t=>(mem.mod[t.id]||t.t.join('\n\n')).replace(/\{ferias\}\s*/g,'');
+const cs=t=>[...new Set([...t.c,...[...modelo(t).matchAll(/\{(\w+)(\+1)?\}/g)].map(m=>m[1]).filter(k=>L[k])])];
+const falta=l=>'\u0001'+l+'\u0002';
+const genero=s=>{const g=$('gen').value;return g=='n'?s:s.replace(/r\(a\)/gi,g=='m'?'r':'ra').replace(/([oO])\(a\)/g,(m,o)=>g=='m'?o:o=='O'?'A':'a')};
+function atTxt(){const um=A.length==1;
+ return B+'apresentou '+(um?'o seguinte atestado médico:':'os seguintes atestados médicos:')+A.map(([d,n],i)=>{n=nd(n);
+ const p=!ok(d)?'com início em '+falta('data do atestado'):n==1?'em '+br(d):i==A.length-1?'iniciando em '+br(d):'no período de '+br(d)+' a '+(n?br(add(d,n-1)):falta('fim'));
+ return '\n* atestado de '+(n?dias(n):falta('dias'))+', '+p+(i==A.length-1?'.':';')}).join('')}
+function paras(){const t=cur(),dt=k=>ok(V[k])?br(V[k]):falta((L[k]||k).toLowerCase());
+ return modelo(t).split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean).map(p=>genero(p
+ .replace(/\{atestados\}/g,atTxt)
+ .replace(/\{(\w+)(\+1)?\}/g,(m,k,x)=>k=='motivo'?$('motivo').value:k=='dias'?(nd(V.dias)?dias(+V.dias):falta('dias do atestado')):!L[k]?falta('código desconhecido '+k):x&&ok(V[k])?br(add(V[k],1)):dt(k))))}
+const html=s=>esc(s).replace(/\u0001(.*?)\u0002/g,'<mark>$1</mark>'),plain=s=>s.replace(/\u0001(.*?)\u0002/g,'[$1]');
+function avisos(p){const t=cur(),a=[],v=k=>cs(t).includes(k)&&ok(V[k])?V[k]:'',ord=(x,y,s)=>{if(v(x)&&v(y)&&v(x)>v(y))a.push(s)};
+ ord('fi','ff','O fim das férias está antes do início.');ord('ii','ia','A alta está antes da internação.');ord('afi','aff','O fim do 1º afastamento está antes do início.');ord('aso','ret','O retorno ao trabalho está antes do ASO.');if(t.id=='novamente')ord('ret','udt','O último dia trabalhado está antes do retorno.');ord('ret','nat','O novo atestado está antes do retorno ao trabalho.');ord('ia','ate','O afastamento termina antes da alta.');
+ if(v('fi')&&v('ff')){const n=num(V.ff)-num(V.fi)+1;if(n>30)a.push('As férias somam '+n+' dias. Confira o período.')}
+ if(v('udt')&&v('ini')){const n=num(V.ini)-num(V.udt);if(n<=0)a.push('O último dia trabalhado é igual ou posterior ao início do afastamento.');else if(n>4&&!t.f)a.push('Há '+(n-1)+' dias entre o último dia trabalhado e o início do afastamento. Confira.')}
+ if(v('udt')&&v('nat')&&t.id=='novamente'&&V.nat<=V.udt)a.push('O novo atestado é igual ou anterior ao último dia trabalhado.');
+ if(t.f&&v('ff')&&v('ini')&&V.ini!=add(V.ff,1))a.push('O afastamento deveria começar em '+br(add(V.ff,1))+', dia seguinte ao fim das férias.');
+ if(v('atini')&&v('fi')&&v('ff')&&t.f&&(V.atini<V.fi||V.atini>V.ff))a.push('O atestado não começa dentro das férias. Confira a data ou o tipo.');
+ if(!t.f&&v('fi')&&v('ff')&&v('udt')&&V.udt>=V.fi&&V.udt<=V.ff)a.push('O último dia trabalhado cai dentro das férias.');
+ if(t.at)for(let i=1;i<A.length;i++)if(ok(A[i][0])&&ok(A[i-1][0])&&A[i][0]<A[i-1][0]){a.push('Os atestados estão fora de ordem.');break}
+ const dd=iso(new Date());if(!t.m){const k=['ff','udt','ini','aso','ret','ia','nat'].find(k=>v(k)>dd);if(k)a.push('Data no futuro: '+L[k].toLowerCase()+' ('+br(V[k])+').')}
+ const all=p.join(' '),f=[...new Set([...all.matchAll(/\u0001(.*?)\u0002/g)].map(m=>m[1]))];
+ return{a,f}}
+function draw(){const p=paras(),{a,f}=avisos(p);
+ $('avisos').innerHTML=a.map(x=>'<li class="al">'+esc(x)+'</li>').join('')+(f.length?'<li>Falta preencher: '+esc(f.join(', '))+'.</li>':a.length?'':'<li class="ok">Tudo preenchido e sem divergência de datas.</li>');
+ $('folha').innerHTML=p.map(x=>'<p>'+html(x)+'</p>').join('');
+ A.forEach(([d,n],i)=>{const e=$('at-f'+i);if(e)e.textContent=ok(d)&&nd(n)?'De '+br(d)+' até '+br(add(d,nd(n)-1)):'Informe o início e os dias'});
+ const s=A.reduce((x,y)=>x+nd(y[1]),0);$('soma').textContent=s?'Total informado: '+s+(s==1?' dia.':' dias.'):''}
+function campos(){const t=cur(),c=cs(t);
+ $('campos').innerHTML=c.map(k=>'<label>'+L[k]+'<input id="c-'+k+'" data-k="'+k+'" '+(k=='dias'?'type="number" min="1" max="999" inputmode="numeric"':'type="date"')+' value="'+esc(V[k]||'')+'"></label>').join('')}
+function atest(){$('ats').innerHTML=A.map(([d,n],i)=>'<div class="at"><label>Início<input type="date" id="at-d'+i+'" data-i="'+i+'" data-j="0" value="'+esc(d)+'"></label><label>Dias<input type="number" min="1" max="999" id="at-n'+i+'" data-i="'+i+'" data-j="1" value="'+esc(n)+'"></label><button type="button" data-del="'+i+'" aria-label="Remover atestado '+(i+1)+'">×</button><p class="hint fimat" id="at-f'+i+'"></p></div>').join('')}
+function tela(){const t=cur();$('quando').textContent=t.q;$('atbox').hidden=!t.at;$('motbox').hidden=!!t.m;campos();atest();$('modelo').value=modelo(t);
+ $('ajuda').textContent='Códigos desta situação: '+[...cs(t).map(k=>'{'+k+'} ('+L[k].toLowerCase()+')'),...(t.m?[]:['{motivo} (doença ou acidente de trabalho)']),...(t.at?['{atestados} (lista de atestados)']:[]),...(t.m?['{fim+1} (dia seguinte)']:[])].join(', ')+'.';draw()}
+const sug=(k,v)=>{if(!V[k]||auto[k]){V[k]=v;auto[k]=1;if($('c-'+k))$('c-'+k).value=v}};
+$('campos').addEventListener('input',e=>{const k=e.target.dataset.k,t=cur();V[k]=e.target.value;delete auto[k];
+ if(ok(V[k])){if(k=='udt'&&cs(t).includes('ini')&&!t.f)sug('ini',add(V.udt,1));if(t.f&&k=='ff')sug('ini',add(V.ff,1));}draw()});
+const sugIni=()=>{const d=A[A.length-1][0];if(ok(d))sug('ini',d)};
+$('ats').addEventListener('input',e=>{A[e.target.dataset.i][e.target.dataset.j]=e.target.value;sugIni();draw()});
+$('ats').addEventListener('click',e=>{const i=e.target.dataset.del;if(i!=null){A.splice(i,1);if(!A.length)A=[['','']];sugIni();atest();draw()}});
+$('addat').onclick=()=>{A.push(['','']);atest();draw();$('at-d'+(A.length-1)).focus()};
+const nova=()=>{V={};A=[['','']];auto={}};
+$('tipo').onchange=()=>{tela();dizer('')};
+$('gen').addEventListener('input',draw);$('motivo').addEventListener('input',draw);
+const dizer=s=>{$('msg').textContent=s},pend=()=>avisos(paras()).f.length?' Ainda há campos em branco, marcados entre colchetes.':'';
+async function copiar(s){try{await navigator.clipboard.writeText(s);dizer('Texto copiado.'+pend())}catch(e){const r=document.createRange();r.selectNodeContents($('folha'));const g=getSelection();g.removeAllRanges();g.addRange(r);dizer('O navegador não deixou copiar. O texto está selecionado: use Ctrl+C.')}}
+$('copiar').onclick=()=>copiar(plain(paras().join('\n\n')));
+$('salvar').onclick=()=>{const t=cur();mem.mod[t.id]=$('modelo').value.trim()||undefined;const s=save();tela();dizer(s?'Texto padrão salvo neste navegador.':'O texto vale só até fechar a página: o navegador não permitiu salvar.')};
+$('restaurar').onclick=()=>{delete mem.mod[cur().id];save();tela();dizer('Texto original restaurado.')};
+$('limpar').onclick=()=>{nova();$('gen').value='n';$('motivo').value='doença';tela();dizer('Pronto para um novo texto.')};
+$('exemplo').onclick=()=>{const t=cur(),{fer,ats,...r}=t.x;nova();V={...r};if(ats)A=ats.map(x=>[...x]);tela();dizer('Dados fictícios. Use "Limpar" antes de preencher um caso real.')};
+$('tipo').innerHTML=[...new Set(T.map(t=>t.g))].map(g=>'<optgroup label="'+g+'">'+T.filter(t=>t.g==g).map(t=>'<option value="'+t.id+'">'+t.n+'</option>').join('')+'</optgroup>').join('');
+const IDS=['tipo','gen','motivo'];
+function start(s){if(s&&s.i){IDS.forEach(k=>{if(s.i[k]!=null)$(k).value=s.i[k]});V=s.V||{};A=s.A||A;auto=s.auto||{}}tela()}
+window.claude?.hot?.snapshot(()=>({i:Object.fromEntries(IDS.map(k=>[k,$(k).value])),V,A,auto}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script></body></html>
