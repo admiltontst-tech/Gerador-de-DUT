@@ -101,10 +101,10 @@ const cur=()=>T.find(t=>t.id==$('tipo').value),modelo=t=>(mem.mod[t.id]||t.t.joi
 const cs=t=>[...new Set([...t.c,...[...modelo(t).matchAll(/\{(\w+)(\+1)?\}/g)].map(m=>m[1]).filter(k=>L[k])])];
 const falta=l=>'\u0001'+l+'\u0002';
 const genero=s=>{const g=$('gen').value;return g=='n'?s:s.replace(/r\(a\)/gi,g=='m'?'r':'ra').replace(/([oO])\(a\)/g,(m,o)=>g=='m'?o:o=='O'?'A':'a')};
-function atTxt(){const um=A.length==1;
- return B+'apresentou '+(um?'o seguinte atestado médico:':'os seguintes atestados médicos:')+A.map(([d,n],i)=>{n=nd(n);
- const p=!ok(d)?'com início em '+falta('data do atestado'):n==1?'em '+br(d):i==A.length-1?'iniciando em '+br(d):'no período de '+br(d)+' a '+(n?br(add(d,n-1)):falta('fim'));
- return '\nAtestado de '+(n?dias(n):falta('dias'))+', '+p+(i==A.length-1?'.':';')}).join('')}
+function atTxt(){const u=A.length-1;
+ return B+'apresentou '+(u?'atestados médicos ':'atestado médico ')+A.map(([d,n],i)=>{n=nd(n);
+ const p=!ok(d)?'com início em '+falta('data do atestado'):n==1?'em '+br(d):i==u?'iniciando em '+br(d):'no período de '+br(d)+' a '+(n?br(add(d,n-1)):falta('fim'));
+ return(i&&i==u?'e ':'')+'de '+(n?dias(n):falta('dias'))+', '+p}).join('; ')+'.'}
 function paras(){const t=cur(),dt=k=>ok(V[k])?br(V[k]):falta((L[k]||k).toLowerCase());
  return modelo(t).split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean).map(p=>genero(p
  .replace(/\{atestados\}/g,atTxt)
